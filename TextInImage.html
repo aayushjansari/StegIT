@@ -19,10 +19,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/Team-Clean.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
-</head>
-<style>
-    #myCanvas {
+    <style>
+    .myCanvas {
         margin: 20px;
         padding: 20px;
         background: #ffffff;
@@ -32,12 +30,13 @@
         height: 300px;
     }
     </style>
-<body>
+</head>
+
 <body style="background: url(&quot;assets/img/wp4472818-8192x8192-wallpapers.jpg&quot;);">
     <nav class="navbar navbar-dark navbar-expand-md bg-dark bg-gradient" id="app-navbar-1">
         <div class="container-fluid"><a class="navbar-brand" href="#"><i class="icon ion-ios-infinite" id="brand-logo-1"></i></a><button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navcol-2"><span class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="navcol-2">
-                <ul class="navbar-nav ml-auto">
+                <ul class="navbar-nav ms-auto">
                     <li class="nav-item" style="margin-right: 10px;"><a class="nav-link active" href="index.html" style="font-family: 'Source Code Pro', monospace;">StegIt</a></li>
                     <li class="nav-item" style="margin-right: 10px;"><a class="nav-link active" href="index.html" style="font-family: 'Source Code Pro', monospace;"> How it Works</a>
 </li>
@@ -59,27 +58,27 @@
             </div>
         
             <ul class="nav nav-tabs" id="tabs" data-tabs="tabs">
-              <li role="presentation" class="active"> <a href="#encode" data-toggle="tab" style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: var(--bs-blue); background: rgba(0,0,0,0.5);">ENCODE</a></li>
-              <li role="presentation"> <a href="#decode" data-toggle="tab" style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: var(--bs-blue); background: rgba(0,0,0,0.5);">DECODE</a></li>
+              <li role="presentation" class="nav-item"> <a class="nav-link active" href="#encode" data-bs-toggle="tab" style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: var(--bs-blue); background: rgba(0,0,0,0.5);">ENCODE</a></li>
+              <li role="presentation" class="nav-item"> <a class="nav-link" href="#decode" data-bs-toggle="tab" style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: var(--bs-blue); background: rgba(0,0,0,0.5);">DECODE</a></li>
               
             </ul>
         
             <div id="my-tab-content" class="tab-content">
-              <div class="tab-pane active" id="encode">
+              <div class="tab-pane fade show active" id="encode">
                 <div>
                   <h3 style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: var(--bs-blue);">Encode text message</h3>
                   
                   <form class="form">
-                    <div class="form-group">
+                    <div class="mb-3">
                       <input style ="background: rgba(0,0,0,0.5);" class="form-control" type="file" name="baseFile" onchange="previewEncodeImage()">
                     </div>
         
-                    <div class="form-group">
+                    <div class="mb-3">
                       <textarea class="form-control message" rows="3" placeholder="Enter your message here"></textarea>
                     </div>
         
-                    <div class="form-group">
-                      <button class="encode btn btn-default pull-right" onclick="encodeMessage()" style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: black;background: var(--bs-blue);">ENCODE</button>
+                    <div class="mb-3">
+                      <button class="encode btn btn-default float-end" onclick="encodeMessage()" style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: black;background: var(--bs-blue);">ENCODE</button>
                     </div>
                   </form>
                   <div class="clearfix"></div>
@@ -92,19 +91,19 @@
                         <div class="col-md-4">
                             <div class="original" style="display: none;">
                                 <h3 style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: var(--bs-blue);text-align: center;">Original</h3>
-                                <canvas id="myCanvas" height="300px" width="300px"></canvas>
+                                <canvas class="myCanvas" height="300px" width="300px"></canvas>
                               </div>
                         </div>
                         <div class="col-md-4">
                             <div class="nulled" style="display: none;">
                                 <h3 style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: var(--bs-blue) ;text-align: center;">Normalized</h3>
-                                <canvas id="myCanvas" height="300px" width="300px"></canvas>
+                                <canvas class="myCanvas" height="300px" width="300px"></canvas>
                               </div>
                         </div>
                         <div class="col-md-4">
                             <div class="message" style="display: none;">
                                 <h3 style="font-family: 'Source Code Pro', monospace;font-weight: bold;color:var(--bs-blue) ;text-align: center;">Message hidden in image</h3>
-                                <canvas id="myCanvas" height="300px" width="300px"></canvas>
+                                <canvas class="myCanvas" height="300px" width="300px"></canvas>
                               </div>
                         </div>
                     </div>
@@ -112,16 +111,16 @@
                 </div>
               </div>
         
-              <div class="tab-pane" id="decode">
+              <div class="tab-pane fade" id="decode">
                 <div>
                   <h3 style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: var(--bs-blue) ;">Decode image</h3>
                   
                   <form class="form">
-                    <div class="form-group">
+                    <div class="mb-3">
                       <input  style="background: rgba(0,0,0,0.5);" class="form-control" type="file" name="decodeFile" onchange="previewDecodeImage()">
                     </div>
-                    <div class="form-group">
-                      <button class="decode btn btn-default pull-right" onclick="decodeMessage()" style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: black;background: var(--bs-blue);">DECODE</button>
+                    <div class="mb-3">
+                      <button class="decode btn btn-default float-end" onclick="decodeMessage()" style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: black;background: var(--bs-blue);">DECODE</button>
                     </div>
                   </form>
                   <div class="clearfix"></div>
@@ -133,7 +132,7 @@
                 </div>
                 <div class="decode" style="display: none;">
                   <h3 style="font-family: 'Source Code Pro', monospace;font-weight: bold;color: var(--bs-blue) ;">Input</h3>
-                  <canvas id="myCanvas"></canvas>
+                  <canvas class="myCanvas"></canvas>
                 </div>
               </div>
         
@@ -161,14 +160,12 @@
                 </a>
           </div>
 </footer>
-        </footer>
     </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
     <script src="assets/bootstrap/js/bootstrap.min.js"></script>
     <script src="assets/js/bs-init.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script src="assets/js/Footer---Made-with-love.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
     <script type="text/JavaScript" src="Texthidescript.js"></script>
 
 </body>

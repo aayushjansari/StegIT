@@ -19,16 +19,15 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/Team-Clean.css">
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1q8mTJOASx8j1Au+a5WDVnPi2lkFfwwEAa8hDDdjZlpLegxhjVME1fgjWPGmkzs7" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
         
 </head>
 
-<body style="background: url(&quot;assets/img/wp4472818-8192x8192-wallpapers.jpg&quot;);">
+<body style="background: url(&quot;assets/img/wp4472818-8192x8192-wallpapers.jpg&quot;);" onload="hideImage()">
     <nav class="navbar navbar-dark navbar-expand-md bg-dark bg-gradient" id="app-navbar-1">
         <div class="container-fluid"><a class="navbar-brand" href="#"><i class="icon ion-ios-infinite" id="brand-logo-1"></i></a><button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navcol-2"><span class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="navcol-2">
-                <ul class="navbar-nav ml-auto">
+                <ul class="navbar-nav ms-auto">
                     <li class="nav-item" style="margin-right: 10px;"><a class="nav-link active" href="index.html" style="font-family: 'Source Code Pro', monospace;">StegIt</a></li>
                     <li class="nav-item" style="margin-right: 10px;"><a class="nav-link active" href="index.html" style="font-family: 'Source Code Pro', monospace;"> How It Works</a>
 </li>
@@ -42,7 +41,8 @@
         
     </section>
 
-    <section onload="hideImage()">
+    <section>
+        <div class="container">
         <div class="row" style="padding-bottom: 20px">
             <div class="col-md-12">
                 <div class="btn-group" style="color:red ;">
@@ -76,7 +76,7 @@
                     Hidden bits:
                     <span id="bitsdisplay">1</span>
                     <div id="bits" style="margin-top: 10px; width: 300px"></div>
-                    <button class="btn btn-default" style="margin-top: 10px;color: #dc3545;font-family: 'Source Code Pro', monospace;" onclick="my">Download</button>
+                    <button class="btn btn-default" style="margin-top: 10px;color: #dc3545;font-family: 'Source Code Pro', monospace;" id="downloadbutton">Download</button>
 
                 </div>
 
@@ -98,11 +98,12 @@
                     Hidden bits:
                     <span id="unhidebitsdisplay" style="color: #dc3545;font-family: 'Source Code Pro', monospace;">1</span>
                     <div id="bits2" style="margin-top: 10px; width: 300px"></div>
-                    <a href="id='stegimage'" download=><button class="btn btn-default" style="margin-top: 5px;color: #dc3545;font-family: 'Source Code Pro', monospace;" id="downloadbutton2">Download</button></a>
+                    <a id="downloadlink2" download="hidden_image.png"><button class="btn btn-default" style="margin-top: 5px;color: #dc3545;font-family: 'Source Code Pro', monospace;" id="downloadbutton2">Download</button></a>
                     
                 </div>
                 <canvas style="border: solid 3px #dc3545;" width="300" height="300" id="hiddencanvas"></canvas>
             </div>
+        </div>
         </div>
 
 
@@ -112,6 +113,25 @@
 
 
     </section>
+
+    
+    <div class="modal fade" id="fullimgmodal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title" id="myModalLabel">Image</h4>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" style="text-align: center">
+            <span id="loadingspan"></span>
+            <img id="viewimg" style="max-width: 100%">
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="footer-basic" style="background: rgba(0,0,0,0);">
         <footer>
@@ -127,17 +147,15 @@
                 </a> and <a href="https://github.com/Yashhh522" target="_blank"> Yash Gohil
                 </a>
           </div>
-        
         </footer>
     </div>
     <script type="text/javascript" src="jquery-2.2.3.min.js"></script>
     
 
     <script type="text/javascript" src="jquery-ui.min.js"></script>
-    <script src="bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
-
-    <script type="text/javascript" src="hideimage.js"></script>
+    
     <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="hideimage.js"></script>
     <script src="assets/js/bs-init.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script src="assets/js/Footer---Made-with-love.js"></script>
